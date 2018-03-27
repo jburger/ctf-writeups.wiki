@@ -2,9 +2,6 @@
 ## Points: 100
 ### Location: https://crikeyconctf.dook.biz/challenges#Binary
 #### Last updated March 25 2018
-```
-GENERIC SPOILER ALERT IS GENERIC!!! 
-```
 
 This is a fun little binary exploitation exercise for noobs like me. 
 
@@ -80,7 +77,9 @@ void AskQuestion(void) {
 This assumption that input will be less than 0x70 characters leaves the binary susceptible to a buffer overflow vulnerability.
 
 ## Approach #1: Debugger
-
+```
+GENERIC SPOILER ALERT IS GENERIC!!! 
+```
 The following approach was demonstrated at our local sectalks meetup, making use of gdb to jump to the location of the flag.
 
 The advantage of this approach is that it is fast and can bypass any protections the binary might have, and since this is a downloadable binary, we have complete control over it's execution context.
