@@ -18,18 +18,35 @@ Then we'll move on to exploiting a vulnerability in the code such that we can ge
 ## Tools
 
 To follow along here you'll want:
-- python
-- pwntools
+- a linux environment / VM
+- [python 2.7](https://www.python.org/downloads/release/python-2714/)
+- [pwntools](https://pypi.python.org/pypi/pwntools/3.5.1)
 - a text editor
-- gdb
-- r2 / binja / ida / some kind of tool to read the dissassembly
+- [gdb](https://www.gnu.org/software/gdb/) & [gdb-peda](https://github.com/longld/peda)
+- [radare2](http://www.radare.org/r/)
 
 You can get at the target binary here:
 https://crikeyconctf.dook.biz/challenges#Binary
 
+> We probably shouldn't trust random bins from the internet, so best download this in to a throwaway VM.
+
+## Assumptions
+From here on out I'm going to assume some background knowledge:
+
+- Use of a linux based OS
+- Background in scripting or programming
+- General understanding of what a buffer overflow is
+- General understanding of how programs run, (instructions, registers, the stack & heap etc.)
+
 # Normal operation
 
 This binary commences by asking the user a question, and accepts some input, before returning a polite 'no'. It appears to always return no, so at first glance it appears that we need to type in the right string of characters to proceed.
+
+```
+Hi there, would you like the flag?
+yes
+Yeahhhhh, naaaaaaa.
+```
 
 It also appears to have a bug: when typing 120 characters, it returns a bus error, and anything over that results in a segmentation fault.
 
@@ -80,9 +97,9 @@ This assumption that input will be less than 0x70 characters leaves the binary s
 ```
 GENERIC SPOILER ALERT IS GENERIC!!! 
 ```
-The following approach was demonstrated at our local sectalks meetup, making use of gdb to jump to the location of the flag.
+The following approach was demonstrated at our local [sectalks](https://www.sectalks.org/) meetup, making use of gdb to jump to the location of the flag.
 
-The advantage of this approach is that it is fast and can bypass any protections the binary might have, and since this is a downloadable binary, we have complete control over it's execution context.
+The advantage of this approach is that it is fast and can bypass any protections the binary might have, and since this is a downloadable binary, we have complete control over its execution context.
 
 ### Steps:
 1. Load the binary in gdb
