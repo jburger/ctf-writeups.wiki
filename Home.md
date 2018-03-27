@@ -11,4 +11,4 @@ GENERIC SPOILER ALERT IS GENERIC!!!
 - [Binary](https://github.com/jburger/ctf-writeups-2018/wiki/Hacker-101---Binary)
 
 ### Binary
-- [Security Through Obscurity](https://github.com/jburger/ctf-writeups-2018/wiki/security-through-obscurity)
+- [Security Through Obscurity](https://github.com/jburger/ctf-writeups-2018/wiki/Binary---Security-Through-Obscurity)
