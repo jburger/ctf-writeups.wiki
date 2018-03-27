@@ -63,7 +63,8 @@ For this I used radare2's inspect Externals feature:
 ```bash
 $ rabin2 ./binary
 ```
-![inspecting exports][inspect-exports]
+
+![Using radare 2 to inspect the external symbols exposed by the binary](https://github.com/jburger/ctf-writeups-2018/blob/master/images/r2-inspect-exports.png)
 
 At this point it was clear that ShowFlag was a function, disassembly showing that it outputs the flag a few characters at a time, using printf and putc.
 
@@ -119,8 +120,7 @@ By hooking the debugger we can see that the program flow is interrupted by the s
 
 The [ret instruction](http://www.felixcloutier.com/x86/RET.html) expects to take value at the top of the stack (pointed to by the stack pointer), and loads it into the instruction pointer, thus making that value, the next program instruction location. 
 
-
-![Using radare2 debugger in visual mode to show the operation of the AskQuestion function][r2-ask-question]
+![Using radare2 debugger in visual mode to show the operation of the AskQuestion function](https://github.com/jburger/ctf-writeups-2018/blob/master/images/r2-ask-question.png)
 
 Since (with ASLR off), we can know the runtime memory address of the ShowFlag function, all we need to do is place that memory address at the top of the stack, at the time the program crashes.
 
@@ -190,10 +190,3 @@ flag{xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}
 Bus error
 
 ```
-
-### 
-
-[inspect-exports]: https://github.com/jburger/ctf-writeups-2018/images/r2-inspect-exports.png "radare2 output when inspecting exports"
-[rabin2-inspect]: ./images/r2-inspect-binary.png "rabin2 output when inspecting binary"
-[normal-operation]: ./images/normal-operation.png "binary under normal operation"
-[r2-ask-question]: ./images/r2-ask-question.png "radare2 debugging the Ask Question function"
