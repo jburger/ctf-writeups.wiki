@@ -8,7 +8,7 @@ GENERIC SPOILER ALERT IS GENERIC!!!
 
 ### Hacker 101
 - [Web #3]()
-- [Binary](https://github.com/jburger/ctf-writeups-2018/wiki/hacker-101-binary)
+- [Binary](https://github.com/jburger/ctf-writeups-2018/wiki/Hacker-101---Binary)
 
 ### Binary
 - [Security Through Obscurity](https://github.com/jburger/ctf-writeups-2018/wiki/security-through-obscurity)
