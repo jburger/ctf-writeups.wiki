@@ -60,7 +60,7 @@ Using rabin2 and strings tools we can see a couple of references to the flag, th
 For this I used radare2's inspect Externals feature:
 
 ```bash
-$ rabin2 ./binary
+$ r2 ./binary
 ```
 
 ![Using radare 2 to inspect the external symbols exposed by the binary](https://github.com/jburger/ctf-writeups-2018/blob/master/images/r2-inspect-exports.png)
