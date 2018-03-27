@@ -1,7 +1,7 @@
-# Binary - Security Through Obscurity
-## Crikey Con 2018 CTF
-### Points: 300
-##### Last updated March 25 2018
+# Crikey Con 2018 CTF
+## Points: 300
+### Location: https://crikeyconctf.dook.biz/challenges#Security%20Through%20Obscurity!
+#### Last updated March 25 2018
 ```
 GENERIC SPOILER ALERT IS GENERIC!!! 
 ```
