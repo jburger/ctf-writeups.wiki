@@ -1,5 +1,5 @@
 
-# Hacker 101 - Binary
+# [Hacker 101 - Binary](https://crikeyconctf.dook.biz/challenges#Binary)
 ## Crikey Con 2018 CTF
 ### Points: 100
 ##### Last updated March 25 2018
