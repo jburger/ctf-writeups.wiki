@@ -57,7 +57,7 @@ Using rabin2 and strings tools we can see a couple of references to the flag, th
 For this I used radare2's inspect Externals feature:
 
 ```bash
-$ rabin2 ./binary
+$ r2 ./binary
 ```
 
 ![Using radare 2 to inspect the external symbols exposed by the binary](https://github.com/jburger/ctf-writeups-2018/blob/master/images/r2-inspect-exports.png)
@@ -108,7 +108,7 @@ flag{xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}
 
 ## Approach #2: overflow exploitation
 
-The buffer overflow theoretically allows a user on a misconfigured system to alter the program flow. My assumption here is that Address Space Layout Randomization (ASLR) is turned off, which negates the protection provided the binary's PIE flag being set.
+The buffer overflow theoretically allows a user on a misconfigured system to alter the program flow. My assumption here is that Address Space Layout Randomization (ASLR) is turned off, which negates the protection provided the binary's Position Independent Executable (PIE) flag being set.
 
 By hooking the debugger we can see that the program flow is interrupted by the segmentation fault, leaving the instruction pointer at the return statement of the AskQuestion function:
 
