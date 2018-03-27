@@ -193,7 +193,7 @@ Bus error
 
 ### 
 
-[inspect-exports]: ./images/r2-inspect-exports.png "radare2 output when inspecting exports"
+[inspect-exports]: https://github.com/jburger/ctf-writeups-2018/images/r2-inspect-exports.png "radare2 output when inspecting exports"
 [rabin2-inspect]: ./images/r2-inspect-binary.png "rabin2 output when inspecting binary"
 [normal-operation]: ./images/normal-operation.png "binary under normal operation"
 [r2-ask-question]: ./images/r2-ask-question.png "radare2 debugging the Ask Question function"
