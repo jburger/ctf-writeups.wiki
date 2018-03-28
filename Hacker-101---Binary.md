@@ -57,7 +57,7 @@ $ rabin2 -I ./binary
 $ checksec
 ```
 
-rabin2 and checksec tools shows the following key features about this binary:
+[rabin2](https://radare.gitbooks.io/radare2book/content/rabin2/intro.html) and [checksec](https://www.systutorials.com/docs/linux/man/7-checksec/) tools shows the following key features about this binary:
 
 - ELF 64bit little-endian, linux
 - Position Independant Executable (PIE)
@@ -65,23 +65,20 @@ rabin2 and checksec tools shows the following key features about this binary:
 - Stack canaries are disabled
 - Debugging symbols have not been stripped
 
-```bash
-$ rabin2 -z ./binary
-```
+Again, with rabin2 we can see a couple of references to the flag, the most interesting string being 'ShowFlag', warranting further decompilation.
 
-Using rabin2 and strings tools we can see a couple of references to the flag, the most interesting string being 'ShowFlag', warranting further decompilation.
-
-For this I used radare2's inspect Externals feature:
+For this I used r2's 'inspect Externals' feature:
 
 ```bash
 $ r2 ./binary
+[0x00000630]> iE
 ```
 
 ![Using radare 2 to inspect the external symbols exposed by the binary](https://github.com/jburger/ctf-writeups-2018/blob/master/images/r2-inspect-exports.png)
 
-At this point it was clear that ShowFlag was a function, disassembly showing that it outputs the flag a few characters at a time, using printf and putc.
+At this point it is clear that ShowFlag is a function, disassembly showing that it outputs the flag a few characters at a time, using printf and putc.
 
-Inspection of the AskQuestion function disassembly shows that the buffer used to recieve input from the user via scanf allocates an array of 0x70 chars, and is congruent with the following snippet of C code:
+Inspection of the AskQuestion function disassembly shows that the buffer used to receive input from the user via scanf allocates an array of 0x70 chars, and is congruent with the following snippet of C code:
 
 ```c
 void AskQuestion(void) {
@@ -121,7 +118,7 @@ The flag is:
 flag{xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}
 ```
 
-> Thanks to Dan for showing us this method
+> Thanks to Daniel for showing us this method at sectalks ADL
 
 ## Approach #2: overflow exploitation
 
@@ -129,7 +126,24 @@ The buffer overflow theoretically allows a user on a misconfigured system to alt
 
 By hooking the debugger we can see that the program flow is interrupted by the segmentation fault, leaving the instruction pointer at the return statement of the AskQuestion function:
 
+### Turning off ASLR
 
+I did attempt to exploit the buffer overflow without turning off ASLR, but was unable to find a way to do so. I couldn't find a way to ret2plt or ret2libc (not that I'm skilled at doing so) on account of this assembly being Position Independent, thereby randomizing the location of .bss, .plt & .got sections of the assembly. 
+
+The closest I got was realising that I was able to perform a partial EIP overwrite to jump to a legitimate instruction, however it did not appear to go anywhere useful.
+
+To check that ASLR is off use
+```
+cat /proc/sys/kernel/randomize_va_space
+```
+A values > 0 indicate that ASLR is on in some way. Full explanation here.
+
+To change the state of ASLR use:
+```
+echo 0 | tee /proc/sys/kernel/randomize_va_space
+```
+
+While it is unlikely to be a 'real world' situation doing this, it is still instructive to do a simple 'ret'.
 
 ### The 'ret' instruction
 
