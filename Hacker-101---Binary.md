@@ -67,14 +67,14 @@ $ checksec
 
 Again, with rabin2 we can see a couple of references to the flag, the most interesting string being 'ShowFlag', warranting further decompilation.
 
-For this I used r2's 'inspect Externals' feature:
+For this I used r2's 'inspect Exports' feature:
 
 ```bash
 $ r2 ./binary
 [0x00000630]> iE
 ```
 
-![Using radare 2 to inspect the external symbols exposed by the binary](https://github.com/jburger/ctf-writeups-2018/blob/master/images/r2-inspect-exports.png)
+![Using radare 2 to inspect the exported symbols exposed by the binary](https://github.com/jburger/ctf-writeups-2018/blob/master/images/r2-inspect-exports.png)
 
 At this point it is clear that ShowFlag is a function, disassembly showing that it outputs the flag a few characters at a time, using printf and putc.
 
