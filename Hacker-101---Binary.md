@@ -130,13 +130,13 @@ By hooking the debugger we can see that the program flow is interrupted by the s
 
 I did attempt to exploit the buffer overflow without turning off ASLR, but was unable to find a way to do so. I couldn't find a way to ret2plt or ret2libc (not that I'm skilled at doing so) on account of this assembly being Position Independent, thereby randomizing the location of .bss, .plt & .got sections of the assembly. 
 
-The closest I got was realising that I was able to perform a partial EIP overwrite to jump to a legitimate instruction, however it did not appear to go anywhere useful.
+The closest I got was realising that I was able to perform a partial EIP overwrite to jump to a legitimate instruction, however it did not appear to go anywhere useful. I'm kind of hoping there is a way - and I'm just missing some learning...
 
 To check that ASLR is off use
 ```
 cat /proc/sys/kernel/randomize_va_space
 ```
-A values > 0 indicate that ASLR is on in some way. Full explanation here.
+A values > 0 indicate that ASLR is on in some way. Full explanation [here](https://docs.oracle.com/cd/E37670_01/E36387/html/ol_aslr_sec.html)
 
 To change the state of ASLR use:
 ```
