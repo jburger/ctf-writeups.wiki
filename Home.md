@@ -8,7 +8,7 @@ GENERIC SPOILER ALERT IS GENERIC!!!
 ## [Hack The Box](https://hackthebox.eu)
 |Name | Writeup | Date |
 |:------|:--------:|-----:|
-|**Networked**|[writeup](https://github.com/jburger/ctf-writeups/blob/master/2019/HackTheBox/Networked/writeup.md)]|Nov 17|
+|**Networked**|[writeup](https://github.com/jburger/ctf-writeups/blob/master/2019/HackTheBox/Networked/writeup.md)|Nov 17|
 |**Postman**|_Coming Soon_|waiting on retirement|
 
 # 2018 
